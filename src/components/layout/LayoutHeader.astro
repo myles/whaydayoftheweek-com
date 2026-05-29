@@ -1,0 +1,49 @@
+---
+type Props = {
+  siteTitle: string;
+  siteDescription?: string;
+  class?: string[];
+};
+const { siteTitle, siteDescription, class: className } = Astro.props;
+---
+
+<header
+  class:list={[
+    "layout-header",
+    "grid grid-cols-1 gap-4",
+    "sm:grid-cols-2",
+    className,
+  ]}
+>
+  <div class:list={["space-y-4 text-center", "sm:text-left sm:space-y-2"]}>
+    <h1 class:list={["text-2xl font-medium leading-tight"]}>
+      <a
+        href="/"
+        class:list={[
+          "underline decoration-red-500",
+          "hover:bg-red-500 hover:text-white",
+        ]}>{siteTitle}</a
+      >
+    </h1>
+    {
+      siteDescription && (
+        <p class:list={["text-lg font-light leading-tight"]}>
+          {siteDescription}
+        </p>
+      )
+    }
+  </div>
+  <nav
+    class:list={[
+      "flex justify-center items-center",
+      "sm:justify-end",
+      "[&_a]:block [&_a]:border-2 [&_a]:border-red-500 [&_a]:py-1 [&_a]:px-2 [&_a]:rounded-sm",
+      "[&_a]:hover:bg-red-600 [&_a]:hover:text-red-50 [&_a]:border-red-600 transition duration-75",
+    ]}
+  >
+    <ul class:list={["flex gap-4"]}>
+      <li><a href="/">Home</a></li>
+      <li><a href="/birthday">Birthday</a></li>
+    </ul>
+  </nav>
+</header>

@@ -1,0 +1,17 @@
+---
+type Props = {
+  class?: string[];
+};
+const { class: className } = Astro.props;
+---
+
+<div
+  class:list={[
+    "layout-container",
+    "mx-auto container py-8 px-0.5 space-y-16 max-w-6xl  min-h-svh flex justify-between flex-col",
+    "sm:py-16 sm:px-2",
+    className,
+  ]}
+>
+  <slot />
+</div>

@@ -1,5 +1,10 @@
 ---
+import LayoutContainer from "@/components/layout/LayoutContainer.astro";
+import LayoutContent from "@/components/layout/LayoutContent.astro";
+import LayoutFooter from "@/components/layout/LayoutFooter.astro";
+import LayoutHeader from "@/components/layout/LayoutHeader.astro";
 import { SITE_DESCRIPTION, SITE_TITLE } from "@/consts";
+import "@/styles/global.css";
 
 type Props = {
   siteTitle?: string;
@@ -41,7 +46,12 @@ const canonicalUrl = new URL(canonicalPath, Astro.site).toString();
     <link rel="canonical" href={canonicalUrl} />
   </head>
   <body>
-    <slot />
+    <LayoutContainer>
+      <LayoutHeader siteTitle={siteTitle} siteDescription={siteDescription} />
+      <LayoutContent>
+        <slot />
+      </LayoutContent>
+      <LayoutFooter />
+    </LayoutContainer>
   </body>
 </html>
-g

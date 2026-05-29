@@ -1,0 +1,18 @@
+---
+type Props = {
+  class?: string[];
+};
+const { class: className } = Astro.props;
+---
+
+<footer class:list={["layout-footer", className]}>
+  <p
+    class:list={[
+      "text-center",
+      "[&_a]:underline [&_a]:decoration-red-500",
+      "[&_a]:hover:bg-red-500 [&_a]:hover:text-white",
+    ]}
+  >
+    made by <a href="https://myles.garden">myles</a> in toronto, ontario, canada.
+  </p>
+</footer>

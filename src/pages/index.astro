@@ -1,8 +1,39 @@
 ---
 import Layout from "@/layouts/Layout.astro";
-import "@/styles/global.css";
 ---
 
 <Layout>
-  <h1>Hello, World!</h1>
+  <div class:list={["text-center h-full space-y-4"]}>
+    <noscript>
+      <p class:list={["text-4xl"]}>
+        I do not have any clue what day of the week it currently is because
+        JavaScript isn't enabeld.
+      </p>
+    </noscript>
+    <p id="js-today" class:list={["text-2xl italic hidden"]}>Today is</p>
+    <h2
+      id="js-day-of-the-week"
+      class:list={["text-8xl uppercase text-black hidden"]}
+    >
+    </h2>
+    <p id="js-date" class:list={["text-2xl italic hidden"]}></p>
+  </div>
 </Layout>
+
+<script>
+  import { formatDate } from "date-fns";
+
+  const eleToday = document.getElementById("js-today");
+  const eleDayOfTheWeek = document.getElementById("js-day-of-the-week");
+  const eleDate = document.getElementById("js-date");
+
+  if (eleToday) eleToday.classList.remove("hidden");
+  if (eleDayOfTheWeek) {
+    eleDayOfTheWeek.innerText = formatDate(new Date(), "EEEE");
+    eleDayOfTheWeek.classList.remove("hidden");
+  }
+  if (eleDate) {
+    eleDate.innerText = formatDate(new Date(), "PPP");
+    eleDate.classList.remove("hidden");
+  }
+</script>
